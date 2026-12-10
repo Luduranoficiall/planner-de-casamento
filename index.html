@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+<meta name="description" content="Planner de Casamento da Luduranoficiall, com dados salvos somente no seu aparelho.">
+<title>Planner de Casamento | Luduranoficiall</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header>
+<p class="marca">Luduranoficiall</p>
+<h1>Planner de Casamento</h1>
+<p>Eu criei este planner para o casal acompanhar teto de gastos, fornecedores, pagamentos, convidados com confirmação de presença e tarefas até o grande dia, sem depender de planilha solta.</p>
+<p class="preco"><strong>a partir de R$ 67</strong> <span>from US$ 14</span> <span>desde 12 €</span></p>
+<a class="botao" href="https://wa.me/5512996262600" target="_blank" rel="noopener noreferrer">Falar comigo no WhatsApp</a>
+</header>
+<main id="conteudo">
+<section class="aviso" aria-labelledby="titulo-aviso">
+<h2 id="titulo-aviso">Leia antes de usar</h2>
+<p>Eu organizo os números que você digita. Eu não fecho contrato, não confiro cláusula e não substituo cerimonial, contador ou advogado. Confira cada contrato e cada vencimento no documento original.</p>
+</section>
+<section aria-labelledby="titulo-resumo"><h2 id="titulo-resumo">Seu resumo</h2><div id="resumo" class="grade-resumo" aria-live="polite"></div></section>
+
+<section aria-labelledby="titulo-dados">
+<h2 id="titulo-dados">1. Dados do casamento</h2>
+<p class="ajuda">Eu guardo um único casamento neste aparelho. Salvar de novo atualiza estes dados.</p>
+<form id="form-dados">
+<input type="hidden" name="id">
+<label>Nomes do casal<input name="nomes" maxlength="200" required></label>
+<label>Data do casamento<input name="data" type="date" required></label>
+<label>Local<input name="local" maxlength="200"></label>
+<label>Teto de gastos em reais<input name="teto" type="number" min="0" step="0.01" required></label>
+<div class="acoes larga"><button type="submit">Salvar</button></div>
+</form>
+<p id="erro-dados" class="erro" role="alert"></p>
+<div id="lista-dados"></div>
+</section>
+
+<section aria-labelledby="titulo-fornecedores">
+<h2 id="titulo-fornecedores">2. Fornecedores e pagamentos</h2>
+<p class="ajuda">Eu somo no comprometido somente fornecedor marcado como contratado. Orçamento em análise não entra na conta.</p>
+<form id="form-fornecedores">
+<input type="hidden" name="id">
+<label>Fornecedor<input name="nome" maxlength="200" required></label>
+<label>Categoria<input name="categoria" maxlength="200" required></label>
+<label>Contato anotado por você<input name="contato" maxlength="200"></label>
+<label>Valor total em reais<input name="total" type="number" min="0" step="0.01" required></label>
+<label>Valor já pago em reais<input name="pago" type="number" min="0" step="0.01"></label>
+<label>Próximo vencimento<input name="vencimento" type="date"></label>
+<label class="check"><input name="contratado" type="checkbox"> Contrato fechado</label>
+<label class="larga">Anotações<textarea name="notas" rows="3" maxlength="1200"></textarea></label>
+<div class="acoes larga"><button type="submit">Salvar</button></div>
+</form>
+<p id="erro-fornecedores" class="erro" role="alert"></p>
+<div id="lista-fornecedores"></div>
+</section>
+
+<section aria-labelledby="titulo-convidados">
+<h2 id="titulo-convidados">3. Convidados e confirmação</h2>
+<p class="ajuda">Eu somo a pessoa e os acompanhantes somente quando a confirmação está como Confirmado.</p>
+<form id="form-convidados">
+<input type="hidden" name="id">
+<label>Nome<input name="nome" maxlength="200" required></label>
+<label>Grupo ou lado<input name="grupo" maxlength="200"></label>
+<label>Acompanhantes<input name="acompanhantes" type="number" min="0" step="1"></label>
+<label>Confirmação<select name="rsvp" required><option>Pendente</option><option>Confirmado</option><option>Recusado</option></select></label>
+<label>Mesa<input name="mesa" maxlength="200"></label>
+<div class="acoes larga"><button type="submit">Salvar</button></div>
+</form>
+<p id="erro-convidados" class="erro" role="alert"></p>
+<div id="lista-convidados"></div>
+</section>
+
+<section aria-labelledby="titulo-tarefas">
+<h2 id="titulo-tarefas">4. Tarefas até o grande dia</h2>
+<p class="ajuda">Eu conto as tarefas abertas no resumo para a reta final não depender de memória.</p>
+<form id="form-tarefas">
+<input type="hidden" name="id">
+<label>Tarefa<input name="tarefa" maxlength="200" required></label>
+<label>Prazo<input name="prazo" type="date"></label>
+<label>Responsável<input name="responsavel" maxlength="200"></label>
+<label class="check"><input name="feita" type="checkbox"> Tarefa feita</label>
+<div class="acoes larga"><button type="submit">Salvar</button></div>
+</form>
+<p id="erro-tarefas" class="erro" role="alert"></p>
+<div id="lista-tarefas"></div>
+</section>
+
+<section aria-labelledby="titulo-exportar">
+<h2 id="titulo-exportar">Cópia e impressão</h2>
+<p>Eu exporto um CSV com seção, registro, campo e valor, para você guardar uma cópia fora do navegador. A impressão usa a janela do próprio navegador e também salva em PDF.</p>
+<div class="acoes"><button type="button" id="csv">Baixar CSV</button><button type="button" id="imprimir" class="secundario">Imprimir ou salvar em PDF</button></div>
+</section>
+<section aria-labelledby="titulo-dados">
+<h2 id="titulo-dados">Onde os dados ficam</h2>
+<p>Eu salvo tudo somente no localStorage deste navegador e deste aparelho, sem criptografia e sem conta. Eu não envio os seus registros para servidor. Quem abrir este navegador neste aparelho consegue ver o que você salvou, então não guarde senha nem documento aqui. Se você limpar os dados do navegador, trocar de aparelho ou usar outro navegador, os registros não acompanham você. Baixe o CSV para guardar uma cópia.</p>
+<button type="button" id="apagar-tudo" class="perigo">Apagar todos os dados deste aparelho</button>
+</section>
+</main>
+<footer>
+<p>Luduranoficiall. CNPJ MEI 65.222.435/0001-26.</p>
+<p>Eu atendo 100% home office, por texto. <a href="https://wa.me/5512996262600" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>.</p>
+</footer>
+<script src="assets/core.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

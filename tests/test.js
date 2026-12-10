@@ -1,0 +1,22 @@
+"use strict";
+const assert=require("assert");const C=require("../assets/core.js");let n=0;
+function t(nome,fn){fn();n++;console.log("ok "+n+": "+nome);}
+t("escape de HTML",()=>assert.strictEqual(C.escapeHtml('<img src=x onerror="a">'),"&lt;img src=x onerror=&quot;a&quot;&gt;"));
+t("data real",()=>{assert.strictEqual(C.dataValida("2026-02-29"),false);assert.strictEqual(C.dataValida("2026-12-10"),true);});
+t("seção desconhecida falha",()=>assert.ok(C.validar("nada",{}).length));
+t("número negativo falha quando existe campo numérico",()=>{const c=C.SCHEMA.find(c=>c.campos.some(f=>f.tipo==="money"||f.tipo==="int"));if(!c)return;const f=c.campos.find(f=>f.tipo==="money"||f.tipo==="int");const a={};a[f.nome]=-1;assert.ok(C.validar(c.chave,a).some(e=>e.includes(f.rotulo)));});
+t("normaliza texto e vazio",()=>{const c=C.SCHEMA[0];const a={id:" 9 "};a[c.tituloCampo]="  Valor  ";const s=C.normalizar(c.chave,a);assert.strictEqual(s.id,"9");assert.strictEqual(s[c.tituloCampo],"Valor");});
+t("dias até a data",()=>assert.strictEqual(C.diasEntre("2026-12-10","2027-06-19"),191));
+t("pago maior que total falha",()=>assert.ok(C.validar("fornecedores",{nome:"Buffet",categoria:"Comida",total:100,pago:101}).some(e=>e.includes("pago"))));
+t("teto precisa ser positivo",()=>assert.ok(C.validar("dados",{nomes:"A e B",data:"2027-06-19",teto:0}).length));
+t("confirmação inválida falha",()=>assert.ok(C.validar("convidados",{nome:"Ana",rsvp:"Talvez"}).length));
+t("confirmados somam acompanhantes",()=>assert.strictEqual(C.pessoasConfirmadas({convidados:[{rsvp:"Confirmado",acompanhantes:2},{rsvp:"Pendente",acompanhantes:5},{rsvp:"Confirmado",acompanhantes:0}]}),4));
+const estado={dados:[{nomes:"A e B",data:"2026-12-20",teto:50000}],fornecedores:[{nome:"Espaço",total:12000,pago:4000,contratado:true},{nome:"Foto",total:5000,pago:0,contratado:false}],convidados:[{nome:"Ana",rsvp:"Confirmado",acompanhantes:1}],tarefas:[{tarefa:"Prova",feita:false},{tarefa:"Contrato",feita:true}]};
+t("orçamento em análise fora do comprometido",()=>assert.strictEqual(C.resumo(estado,"2026-12-10").comprometido,12000));
+t("falta pagar",()=>assert.strictEqual(C.resumo(estado,"2026-12-10").faltaPagar,8000));
+t("saldo do teto",()=>assert.strictEqual(C.resumo(estado,"2026-12-10").saldoTeto,38000));
+t("resumo completo",()=>{const r=C.resumo(estado,"2026-12-10");assert.strictEqual(r.dias,10);assert.strictEqual(r.confirmados,2);assert.strictEqual(r.tarefasAbertas,1);assert.strictEqual(r.fornecedoresEmAnalise,1);});
+t("sem dados não quebra",()=>assert.strictEqual(C.resumo({},"2026-12-10").comprometido,0));
+t("CSV seguro contra fórmula",()=>{const c=C.SCHEMA[0];const item={id:"1"};item[c.tituloCampo]="=2+2";const estado={};estado[c.chave]=[item];const csv=C.gerarCSV(estado);assert.ok(csv.startsWith("\ufeff"));assert.ok(csv.includes("'=2+2"));assert.ok(csv.includes("Seção"));});
+t("CSV dobra aspas",()=>{const c=C.SCHEMA[0];const item={id:"1"};item[c.tituloCampo]='a"b';const estado={};estado[c.chave]=[item];assert.ok(C.gerarCSV(estado).includes('a""b'));});
+console.log(n+"/"+n+" testes passaram.");
